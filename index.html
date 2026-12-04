@@ -1,0 +1,2056 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#F47725" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="너의 A+ CBT" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>SK hynix | 너의 A+을 위하여 - 영어 기말고사 실전 CBT</title>
+  <link id="pwa-manifest" rel="manifest" href="" />
+  <link id="apple-touch-icon" rel="apple-touch-icon" href="" />
+  <link id="favicon-link" rel="icon" href="" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --sk-red: #EA002C;
+      --sk-orange: #F47725;
+      --sk-grad: linear-gradient(135deg, #EA002C 0%, #F47725 100%);
+      --sk-orange-grad: linear-gradient(135deg, #F47725 0%, #FF9642 50%, #EA002C 100%);
+      --bg-pure: #FFFFFF;
+    }
+
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Pretendard', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-pure);
+      color: #0F172A;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    .font-en {
+      font-family: 'Inter', 'Pretendard', sans-serif;
+      letter-spacing: -0.015em;
+    }
+
+    /* Futuristic Pure White Semiconductor Circuit Grid & Warm SK Orange Ambient Halos */
+    .tech-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-color: #FFFFFF;
+      background-image:
+        radial-gradient(circle at 50% 14%, rgba(244, 119, 37, 0.14), transparent 44%),
+        radial-gradient(circle at 88% 22%, rgba(234, 0, 44, 0.08), transparent 36%),
+        radial-gradient(circle at 14% 76%, rgba(244, 119, 37, 0.09), transparent 42%),
+        linear-gradient(to right, rgba(15, 23, 42, 0.028) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.028) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px, 28px 28px;
+    }
+
+    /* Pulsing Futuristic SK Orange Ambient Aura */
+    @keyframes ambientPulse {
+      0%, 100% {
+        transform: scale(1) translateY(0px);
+        opacity: 0.72;
+      }
+      50% {
+        transform: scale(1.08) translateY(-4px);
+        opacity: 0.98;
+      }
+    }
+
+    .orange-ambient-orb {
+      position: absolute;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(244, 119, 37, 0.28) 0%, rgba(234, 0, 44, 0.10) 48%, rgba(255, 255, 255, 0) 75%);
+      filter: blur(26px);
+      animation: ambientPulse 5s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes orbitSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .orbit-ring {
+      animation: orbitSpin 22s linear infinite;
+    }
+
+    /* Glassmorphism Surfaces */
+    .sk-glass-header {
+      background: rgba(255, 255, 255, 0.90);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.07);
+    }
+
+    .sk-glass-panel {
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(244, 119, 37, 0.20);
+      box-shadow:
+        0 20px 44px -14px rgba(244, 119, 37, 0.14),
+        0 6px 18px -4px rgba(15, 23, 42, 0.05);
+    }
+
+    .sk-card {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow:
+        0 14px 34px -12px rgba(15, 23, 42, 0.08),
+        0 2px 8px -2px rgba(15, 23, 42, 0.04);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+    }
+
+    /* Wrong HOLD State with Red Pulse */
+    @keyframes holdPulse {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(234, 0, 44, 0.24), 0 16px 36px -10px rgba(234, 0, 44, 0.16);
+      }
+      50% {
+        box-shadow: 0 0 0 5px rgba(234, 0, 44, 0.08), 0 18px 40px -8px rgba(234, 0, 44, 0.24);
+      }
+    }
+
+    .sk-card-hold {
+      border: 1.8px solid #EA002C !important;
+      animation: holdPulse 2.2s infinite ease-in-out;
+    }
+
+    .sk-card-pass {
+      border: 1.8px solid #10B981 !important;
+      box-shadow: 0 14px 32px -12px rgba(16, 185, 129, 0.18);
+    }
+
+    /* Slogan Gradient & Ambient Text Glow */
+    .slogan-glow {
+      background: linear-gradient(125deg, #0F172A 0%, #EA002C 48%, #F47725 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 6px 18px rgba(244, 119, 37, 0.25));
+    }
+
+    /* Slide & Reveal Animations */
+    @keyframes slideNext {
+      from { opacity: 0; transform: translateX(20px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes slidePrev {
+      from { opacity: 0; transform: translateX(-20px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .anim-slide-next { animation: slideNext 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .anim-slide-prev { animation: slidePrev 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .anim-fade-up { animation: fadeUp 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    /* Blue Circled Structural Clues */
+    .clue-circle {
+      display: inline-block;
+      padding: 0 7px;
+      margin: 0 1px;
+      border: 1.8px solid #2563EB;
+      background-color: rgba(37, 99, 235, 0.08);
+      color: #1D4ED8;
+      font-weight: 800;
+      border-radius: 9999px;
+      line-height: 1.35;
+    }
+
+    .opt-item {
+      transition: all 0.14s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .opt-item:active {
+      transform: scale(0.985);
+    }
+
+    .btn-sk-gradient {
+      background: linear-gradient(135deg, #EA002C 0%, #F47725 100%);
+      color: #FFFFFF;
+      box-shadow: 0 10px 24px -6px rgba(234, 0, 44, 0.42);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn-sk-gradient:active {
+      transform: scale(0.98);
+    }
+
+    .btn-orange-glass {
+      background: linear-gradient(135deg, rgba(244, 119, 37, 0.10) 0%, rgba(234, 0, 44, 0.06) 100%);
+      border: 1.5px solid rgba(244, 119, 37, 0.35);
+      color: #C2410C;
+      transition: all 0.15s ease;
+    }
+    .btn-orange-glass:active {
+      transform: scale(0.98);
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="select-none">
+  <div class="tech-bg"></div>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 1: FUTURISTIC SK HYNIX HOME SCREEN (LANDING VIEW)                -->
+  <!-- ===================================================================== -->
+  <section id="home-view" class="min-h-screen flex flex-col justify-between relative overflow-hidden">
+    <!-- Top SK Accent Bar -->
+    <div class="h-[3px] w-full shrink-0" style="background: linear-gradient(90deg, #EA002C 0%, #F47725 55%, #FF9642 100%);"></div>
+
+    <!-- Ambient Orange Glow Orbs -->
+    <div class="orange-ambient-orb w-72 h-72 -top-12 left-1/2 -translate-x-1/2"></div>
+    <div class="orange-ambient-orb w-56 h-56 bottom-24 -right-14" style="animation-delay: 1.8s;"></div>
+
+    <div class="max-w-lg w-full mx-auto px-5 pt-7 pb-8 flex-1 flex flex-col justify-between relative z-10 anim-fade-up">
+      <!-- Top Status Pill -->
+      <div class="flex items-center justify-between">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/90 border border-orange-200/80 shadow-xs text-[11px] font-extrabold text-[#F47725]">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#EA002C] animate-ping"></span>
+          <span>SK hynix TECH-INSPIRED CBT</span>
+        </span>
+        <span class="text-[11px] font-bold text-slate-400 font-en">VER 2.5 · MOBILE</span>
+      </div>
+
+      <!-- Center Hero: SK hynix Logo + Futuristic Orange Aura + "너의 A+을 위하여" -->
+      <div class="my-auto py-5 text-center flex flex-col items-center">
+        <!-- SK hynix Vector Logo Container with Futuristic Orbit Ring & Orange Glow -->
+        <div class="relative inline-flex items-center justify-center mb-5">
+          <!-- Outer Futuristic Circuit Ring -->
+          <div class="orbit-ring absolute -inset-3 rounded-3xl border border-dashed border-[#F47725]/40 pointer-events-none"></div>
+          <!-- Ambient Halo Behind Logo -->
+          <div class="absolute inset-0 rounded-3xl bg-gradient-to-tr from-[#EA002C]/20 via-[#F47725]/25 to-amber-300/20 blur-xl scale-110"></div>
+
+          <!-- Crisp Glass Logo Card -->
+          <div class="relative px-6 py-4 rounded-3xl bg-white/95 border border-orange-200/70 shadow-lg flex items-center gap-2.5">
+            <!-- Custom Vector SK hynix Wordmark + Happiness Wings -->
+            <svg class="h-11 w-auto" viewBox="0 0 218 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="SK hynix">
+              <defs>
+                <linearGradient id="skWingGrad" x1="28" y1="6" x2="64" y2="30" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#EA002C" />
+                  <stop offset="55%" stop-color="#F47725" />
+                  <stop offset="100%" stop-color="#FF9E44" />
+                </linearGradient>
+                <linearGradient id="skRedGrad" x1="4" y1="18" x2="46" y2="54" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#EA002C" />
+                  <stop offset="100%" stop-color="#D40027" />
+                </linearGradient>
+              </defs>
+              <!-- SK Bold Wordmark -->
+              <text x="4" y="50" font-family="Inter, Arial Black, sans-serif" font-weight="900" font-size="36" letter-spacing="-2" fill="url(#skRedGrad)">SK</text>
+              <!-- Happiness Wings Emblem -->
+              <path d="M45 19C49 10 58 6 66 8C60 11 55 16 53 22C50 21 47 20 45 19Z" fill="#EA002C"/>
+              <path d="M52 23C57 15 66 13 73 16C66 18 60 22 57 27C55 25 53 24 52 23Z" fill="url(#skWingGrad)"/>
+              <path d="M40 16C42 9 49 4 56 5C51 8 47 12 46 18C44 17 42 16 40 16Z" fill="#F47725"/>
+              <!-- hynix Typography -->
+              <text x="72" y="50" font-family="Inter, Pretendard, sans-serif" font-weight="800" font-size="33" letter-spacing="-1.2" fill="#1E293B">hynix</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Course Badge -->
+        <div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-orange-50/90 border border-orange-200 text-xs font-extrabold text-slate-800 mb-3 shadow-2xs">
+          <span class="text-[#EA002C]">●</span>
+          <span>에너지산업설비과 영어 기말고사 · 58문항 완전정복</span>
+        </div>
+
+        <!-- Hero Slogan -->
+        <h1 class="text-[32px] sm:text-[38px] font-black tracking-tight leading-tight slogan-glow">
+          너의 A+을 위하여
+        </h1>
+        <p class="mt-2 text-xs sm:text-[13px] font-semibold text-slate-500 leading-relaxed max-w-xs mx-auto">
+          파란색 핵심 단서와 1줄 문법 공식으로 완성하는<br/>
+          초고속 실전 모바일 CBT 트레이닝 시스템
+        </p>
+
+        <!-- Live Telemetry Glass Card -->
+        <div class="w-full mt-6 sk-glass-panel rounded-3xl p-4">
+          <div class="flex items-center justify-between text-[11px] font-bold text-slate-400 mb-2.5 px-1">
+            <span>실시간 학습 텔레메트리</span>
+            <span class="text-[#F47725] font-en font-extrabold">AUTO-SYNC</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2">
+            <div class="p-3 rounded-2xl bg-white/90 border border-slate-100 text-center">
+              <div class="text-[11px] font-bold text-slate-400">완료 문항</div>
+              <div class="mt-0.5 font-en text-lg font-black text-slate-900">
+                <span id="home-solved">0</span><span class="text-xs font-bold text-slate-400">/58</span>
+              </div>
+            </div>
+            <div class="p-3 rounded-2xl bg-white/90 border border-slate-100 text-center">
+              <div class="text-[11px] font-bold text-slate-400">현재 정답률</div>
+              <div class="mt-0.5 font-en text-lg font-black text-emerald-600">
+                <span id="home-accuracy">0</span><span class="text-xs font-bold">%</span>
+              </div>
+            </div>
+            <div class="p-3 rounded-2xl bg-white/90 border border-slate-100 text-center">
+              <div class="text-[11px] font-bold text-slate-400">오답 HOLD</div>
+              <div class="mt-0.5 font-en text-lg font-black text-[#EA002C]">
+                <span id="home-wrong">0</span><span class="text-xs font-bold">개</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Action CTAs -->
+      <div class="space-y-2.5 pt-2">
+        <!-- 1. Primary CTA: Sequential Quiz Mode -->
+        <button id="btn-enter-sequential" type="button" class="w-full py-4 px-5 rounded-2xl btn-sk-gradient text-[15px] font-extrabold tracking-tight flex items-center justify-center gap-2">
+          <span>문제풀기 탭으로 들어가기</span>
+          <span class="text-base">→</span>
+        </button>
+
+        <!-- 2. Secondary CTA: Random Shuffle Mode -->
+        <button id="btn-enter-random" type="button" class="w-full py-3.5 px-5 rounded-2xl btn-orange-glass text-[14px] font-extrabold tracking-tight flex items-center justify-center gap-2">
+          <span>🔀 랜덤 모드로 문제풀기</span>
+          <span class="px-2 py-0.5 rounded-full bg-[#F47725]/15 text-[#EA002C] text-[10px] font-black">SHUFFLE</span>
+        </button>
+
+        <!-- 3. PWA Home Screen Install CTA -->
+        <button id="btn-home-install" type="button" class="w-full py-3 px-4 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold flex items-center justify-center gap-2 shadow-sm transition">
+          <span>📲 홈 화면에 앱 설치하기</span>
+          <span id="home-install-badge" class="px-2 py-0.5 rounded-full bg-[#F47725] text-white text-[10px] font-black">바로가기 추가</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 2: CBT QUIZ STAGE VIEW                                           -->
+  <!-- ===================================================================== -->
+  <section id="cbt-view" class="hidden pb-24">
+    <!-- Top Sticky Futuristic SK Header -->
+    <header class="sk-glass-header sticky top-0 z-40">
+      <div class="h-[3px] w-full" style="background: linear-gradient(90deg, #EA002C 0%, #F47725 65%, #FF9642 100%);"></div>
+
+      <div class="max-w-xl mx-auto px-3.5 pt-2.5 pb-2.5">
+        <!-- Top Bar: Home + Compact SK hynix Badge + Random + Auto + Install -->
+        <div class="flex items-center justify-between gap-1.5">
+          <div class="flex items-center gap-1.5 min-w-0">
+            <button id="btn-go-home" type="button" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200/80 border border-slate-200/80 text-xs font-extrabold text-slate-800 shrink-0 transition">
+              🏠 홈
+            </button>
+            <div class="flex items-center gap-1 px-2 py-1 rounded-xl bg-orange-50/80 border border-orange-200/70 truncate">
+              <span class="font-en font-black text-xs text-[#EA002C]">SK</span>
+              <span class="font-en font-extrabold text-xs text-slate-800">hynix</span>
+              <span class="text-[10px] font-bold text-[#F47725] hidden sm:inline">· 너의 A+을 위하여</span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-1 shrink-0">
+            <!-- Random Toggle -->
+            <button id="btn-random-toggle" type="button" class="px-2 py-1.5 rounded-xl bg-slate-100 border border-slate-200/80 text-[11px] font-extrabold text-slate-700 flex items-center gap-1 transition">
+              <span>🔀</span>
+              <span id="random-label">랜덤 OFF</span>
+            </button>
+
+            <!-- Re-shuffle button (visible when Random is ON) -->
+            <button id="btn-reshuffle" type="button" title="문제 다시 섞기" class="hidden px-2 py-1.5 rounded-xl bg-orange-100 border border-orange-300 text-[#EA002C] text-[11px] font-black transition">
+              ↻
+            </button>
+
+            <!-- Auto-Advance Toggle -->
+            <button id="btn-auto-toggle" type="button" class="px-2 py-1.5 rounded-xl bg-slate-100 border border-slate-200/80 text-[11px] font-extrabold text-slate-700 flex items-center gap-1 transition">
+              <span>⚡</span>
+              <span id="auto-label">자동 ON</span>
+            </button>
+
+            <!-- Install Icon Button -->
+            <button id="btn-cbt-install" type="button" title="홈 화면 설치" class="px-2 py-1.5 rounded-xl bg-[#EA002C]/10 border border-[#EA002C]/25 text-[#EA002C] text-[11px] font-extrabold transition">
+              📲
+            </button>
+          </div>
+        </div>
+
+        <!-- Category Filter Tabs (Horizontal Scrollable) -->
+        <div class="mt-2 flex items-center gap-1 overflow-x-auto no-scrollbar py-0.5">
+          <button type="button" data-cat="all" class="cat-tab px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold shrink-0 transition">
+            전체 (58)
+          </button>
+          <button type="button" data-cat="part1" class="cat-tab px-2.5 py-1.5 rounded-xl text-[11px] font-bold shrink-0 transition">
+            특수구문 (15)
+          </button>
+          <button type="button" data-cat="part2" class="cat-tab px-2.5 py-1.5 rounded-xl text-[11px] font-bold shrink-0 transition">
+            시제 (19)
+          </button>
+          <button type="button" data-cat="part3" class="cat-tab px-2.5 py-1.5 rounded-xl text-[11px] font-bold shrink-0 transition">
+            동명사 (24)
+          </button>
+          <button type="button" data-cat="wrong" class="cat-tab px-2.5 py-1.5 rounded-xl text-[11px] font-bold shrink-0 transition flex items-center gap-1">
+            <span>오답노트</span>
+            <span id="badge-wrong-cnt" class="px-1.5 py-0.2 rounded-full text-[10px] font-en font-black bg-[#EA002C] text-white">0</span>
+          </button>
+        </div>
+
+        <!-- Progress Telemetry & Mini Status Strip -->
+        <div class="mt-2">
+          <div class="flex items-center justify-between text-[11px] font-semibold text-slate-500 mb-1">
+            <span id="progress-caption" class="truncate pr-2">진행 중 · 정답 시 자동 이동</span>
+            <div class="flex items-center gap-2 shrink-0">
+              <span id="streak-pill" class="hidden text-[#F47725] font-extrabold">🔥<span id="streak-val">0</span>연속</span>
+              <span class="font-en font-extrabold text-slate-800"><span id="stat-correct">0</span>/58 (<span id="progress-pct">0</span>%)</span>
+            </div>
+          </div>
+          <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden flex">
+            <div id="prog-correct" class="h-full bg-emerald-500 transition-all duration-300" style="width: 0%"></div>
+            <div id="prog-wrong" class="h-full bg-[#EA002C] transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Quick Status Dots -->
+        <div id="dot-strip" class="mt-2 flex items-center gap-1 overflow-x-auto no-scrollbar py-0.5"></div>
+      </div>
+    </header>
+
+    <!-- Main Question Stage -->
+    <main class="max-w-xl mx-auto px-4 pt-4">
+      <div id="stage-container"></div>
+
+      <!-- Empty Wrong Note State -->
+      <div id="empty-wrong-view" class="hidden sk-card rounded-3xl p-8 text-center mt-4">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600 text-2xl font-black mb-3">
+          ✓
+        </div>
+        <h2 class="text-lg font-extrabold text-slate-900">오답노트가 비어 있습니다!</h2>
+        <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">
+          문제를 풀다가 틀리면 자동으로 홀드(HOLD)되며<br/>이곳 오답노트 탭에 자동 저장됩니다.
+        </p>
+        <button type="button" onclick="selectCategory('all')" class="mt-5 px-5 py-2.5 rounded-xl btn-sk-gradient text-xs font-extrabold">
+          전체 58문항으로 돌아가기
+        </button>
+      </div>
+
+      <!-- Completion Report View -->
+      <div id="summary-view" class="hidden sk-card rounded-3xl p-6 sm:p-8 mt-2">
+        <div class="text-center">
+          <span class="inline-block px-3 py-1 rounded-full bg-orange-50 border border-orange-200 text-[#F47725] text-xs font-extrabold">
+            SK hynix · 너의 A+을 위하여 REPORT
+          </span>
+          <h2 class="text-2xl font-black text-slate-900 mt-2">실전 CBT 학습 리포트</h2>
+          <div class="mt-4 inline-flex items-baseline gap-1">
+            <span id="sum-score" class="font-en text-5xl font-black text-[#EA002C]">0</span>
+            <span class="text-lg font-extrabold text-slate-400">점</span>
+          </div>
+          <p id="sum-detail" class="text-xs font-semibold text-slate-500 mt-1">
+            총 58문항 중 0문항 정답 · 오답 기록 0문항
+          </p>
+        </div>
+
+        <div class="mt-6 space-y-2.5 text-xs">
+          <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/70 flex items-center justify-between">
+            <span class="font-bold text-slate-700">Part 1. 특수 구문 (원급·비교급·최상급)</span>
+            <span id="sum-p1" class="font-en font-extrabold text-slate-900">0 / 15</span>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/70 flex items-center justify-between">
+            <span class="font-bold text-slate-700">Part 2. 동사의 시제</span>
+            <span id="sum-p2" class="font-en font-extrabold text-slate-900">0 / 19</span>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/70 flex items-center justify-between">
+            <span class="font-bold text-slate-700">Part 3. 동명사 및 명사 구별</span>
+            <span id="sum-p3" class="font-en font-extrabold text-slate-900">0 / 24</span>
+          </div>
+        </div>
+
+        <div class="mt-6 space-y-2.5">
+          <button id="btn-sum-retry-wrong" type="button" class="w-full py-3.5 rounded-2xl btn-sk-gradient text-sm font-extrabold">
+            오답만 다시 풀기 (<span id="sum-wrong-btn-cnt">0</span>문항)
+          </button>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="backFromSummary()" class="py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold">
+              문항 다시 보기
+            </button>
+            <button type="button" id="btn-sum-reset" class="py-3 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-600 text-xs font-bold">
+              전체 기록 초기화
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Bottom Floating Navigation Bar -->
+    <footer class="sk-glass-header fixed bottom-0 inset-x-0 z-40 border-t border-slate-200/80">
+      <div class="max-w-xl mx-auto px-3.5 py-2.5 flex items-center justify-between gap-2">
+        <button id="btn-prev" type="button" class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold transition">
+          ← 이전
+        </button>
+
+        <button id="btn-open-grid" type="button" class="flex-1 py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold flex items-center justify-center gap-1.5 shadow-sm transition">
+          <span>전체 문항 번호표</span>
+          <span class="text-slate-500">|</span>
+          <span id="footer-pos" class="font-en text-[#F47725]">1 / 58</span>
+        </button>
+
+        <button id="btn-open-report" type="button" class="px-3 py-2.5 rounded-xl bg-orange-50 border border-orange-200 text-[#EA002C] text-xs font-extrabold transition">
+          리포트
+        </button>
+
+        <button id="btn-next" type="button" class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold transition">
+          다음 →
+        </button>
+      </div>
+    </footer>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: 전체 문항 번호표 (GRID MODAL)                                 -->
+  <!-- ===================================================================== -->
+  <div id="modal-grid" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl border border-slate-200 max-h-[85vh] flex flex-col">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <div>
+          <h3 class="text-base font-extrabold text-slate-900">전체 문항 번호표 (1~58번)</h3>
+          <div class="flex items-center gap-3 text-[11px] font-semibold text-slate-500 mt-1">
+            <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></i> 정답</span>
+            <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-full bg-[#EA002C] inline-block"></i> 오답/HOLD</span>
+            <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-full bg-slate-200 inline-block"></i> 미풀이</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button id="btn-grid-reset" type="button" class="px-2.5 py-1.5 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold">기록 초기화</button>
+          <button type="button" onclick="closeModal('modal-grid')" class="px-3 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-bold">닫기</button>
+        </div>
+      </div>
+
+      <div id="grid-container" class="grid grid-cols-6 sm:grid-cols-8 gap-2 overflow-y-auto py-4 pr-1"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: SMART PWA HOME SCREEN INSTALL ASSISTANT                      -->
+  <!-- ===================================================================== -->
+  <div id="modal-pwa" class="fixed inset-0 z-50 hidden bg-slate-900/55 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl border border-orange-200/80 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <div class="flex items-center gap-2.5">
+          <img id="modal-app-icon-preview" src="" alt="A+ App Icon" class="w-10 h-10 rounded-xl shadow-sm border border-orange-200" />
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900">홈 화면에 앱 설치하기</h3>
+            <p id="device-detect-label" class="text-[11px] font-bold text-[#F47725]">스마트폰 기기 환경 감지됨</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeModal('modal-pwa')" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs font-bold">✕</button>
+      </div>
+
+      <div class="mt-4 space-y-3 text-xs leading-relaxed text-slate-600">
+        <!-- Direct Native Prompt Button (Shown when supported) -->
+        <button id="btn-pwa-native-install" type="button" class="hidden w-full py-3.5 rounded-2xl btn-sk-gradient text-sm font-extrabold">
+          ⚡ 원터치로 지금 바로 홈 화면에 설치
+        </button>
+
+        <!-- In-App Browser Warning Banner (Shown if KakaoTalk / Naver / Instagram etc.) -->
+        <div id="inapp-warning-box" class="hidden p-3.5 rounded-2xl bg-amber-50 border border-amber-300 text-amber-900">
+          <div class="font-extrabold text-xs mb-1">⚠️ 카카오톡 / 인앱 브라우저 안내</div>
+          <p class="text-[11px] leading-relaxed">
+            현재 앱 내 브라우저에서는 홈 화면 설치 메뉴가 숨겨져 있을 수 있습니다. 아래 <strong>[현재 페이지 링크 복사]</strong> 후 <strong>Safari(아이폰)</strong> 또는 <strong>Chrome(갤럭시)</strong>에서 열어 설치해 주세요!
+          </p>
+        </div>
+
+        <!-- One-tap URL Copy Button -->
+        <button id="btn-copy-url" type="button" class="w-full py-3 px-4 rounded-xl bg-orange-50 hover:bg-orange-100 border border-orange-200 text-[#C2410C] font-extrabold flex items-center justify-center gap-1.5 transition">
+          <span>🔗 현재 페이지 링크 복사</span>
+          <span id="copy-status-tag" class="hidden px-2 py-0.5 rounded-full bg-emerald-500 text-white text-[10px]">복사됨!</span>
+        </button>
+
+        <!-- Dynamic OS-Prioritized Instructions -->
+        <div id="ios-guide-card" class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/90">
+          <div class="font-extrabold text-slate-900 mb-1 flex items-center justify-between">
+            <span>🍎 아이폰 (Safari 브라우저)</span>
+            <span id="ios-rec-badge" class="hidden px-2 py-0.5 rounded-full bg-[#EA002C] text-white text-[10px]">내 기기</span>
+          </div>
+          <ol class="list-decimal list-inside space-y-1 text-slate-600">
+            <li>화면 하단 중앙 <strong class="text-slate-900">[공유 버튼 □↑]</strong> 터치</li>
+            <li>메뉴를 아래로 내려 <strong class="text-[#EA002C]">[홈 화면에 추가 +]</strong> 선택</li>
+            <li>우측 상단 <strong class="text-slate-900">[추가]</strong> 누르면 <strong>SK hynix A+ 아이콘</strong> 생성 완료!</li>
+          </ol>
+        </div>
+
+        <div id="android-guide-card" class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/90">
+          <div class="font-extrabold text-slate-900 mb-1 flex items-center justify-between">
+            <span>🤖 갤럭시 / 안드로이드 (Chrome · 삼성인터넷)</span>
+            <span id="android-rec-badge" class="hidden px-2 py-0.5 rounded-full bg-[#EA002C] text-white text-[10px]">내 기기</span>
+          </div>
+          <ol class="list-decimal list-inside space-y-1 text-slate-600">
+            <li>우측 상단 <strong class="text-slate-900">[ ⋮ ]</strong> 또는 하단 <strong class="text-slate-900">[ ≡ ]</strong> 메뉴 터치</li>
+            <li><strong class="text-[#EA002C]">[홈 화면에 추가]</strong> 또는 <strong class="text-[#EA002C]">[앱 설치]</strong> 선택</li>
+            <li><strong class="text-slate-900">[설치 / 추가]</strong>를 누르면 바탕화면에 바로가기 생성!</li>
+          </ol>
+        </div>
+      </div>
+
+      <button type="button" onclick="closeModal('modal-pwa')" class="mt-4 w-full py-3 rounded-xl bg-slate-900 text-white text-xs font-extrabold">
+        확인했습니다
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 3: CUSTOM CONFIRM MODAL (NO alert()/confirm())                  -->
+  <!-- ===================================================================== -->
+  <div id="modal-confirm" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm rounded-3xl p-6 shadow-2xl border border-slate-200 text-center">
+      <h3 class="text-base font-extrabold text-slate-900">학습 기록 초기화</h3>
+      <p class="text-xs text-slate-500 mt-2 leading-relaxed">모든 풀이 기록과 오답 HOLD 상태를 초기화할까요?</p>
+      <div class="mt-5 grid grid-cols-2 gap-2.5">
+        <button type="button" onclick="closeModal('modal-confirm')" class="py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">
+          취소
+        </button>
+        <button type="button" id="btn-confirm-ok" class="py-2.5 rounded-xl btn-sk-gradient text-xs font-extrabold">
+          확인
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. COMPLETE 58-QUESTION DATASET (ALL 4-OPTION MULTIPLE CHOICE)
+    // =========================================================================
+    const QUESTIONS = [
+      // PART 1: 특수 구문(원급·비교급·최상급) 1~15
+      {
+        id: 1, part: 'part1', partLabel: 'PART 1 · 특수 구문 (원급·비교급·최상급)',
+        q: 'A recent study said Praville had the (     ) economy in the region last year.',
+        options: ['strong', 'stronger', 'strongest', 'strongly'],
+        ans: 2,
+        clueSentence: 'A recent study said Praville had <span class="clue-circle">the</span> ( <span class="text-[#EA002C] font-black">strongest</span> ) economy <span class="clue-circle">in the region</span> last year.',
+        formula: 'the + 최상급 + in/of 범위 표현 → strongest'
+      },
+      {
+        id: 2, part: 'part1', partLabel: 'PART 1 · 특수 구문 (원급·비교급·최상급)',
+        q: 'Ms. Davenport is considered the (     ) senior executive of Yanpro Insurance, Inc.',
+        options: ['eloquence', 'more eloquent', 'eloquently', 'most eloquent'],
+        ans: 3,
+        clueSentence: 'Ms. Davenport is considered <span class="clue-circle">the</span> ( <span class="text-[#EA002C] font-black">most eloquent</span> ) <span class="clue-circle">senior executive</span> of Yanpro Insurance, Inc.',
+        formula: 'the + 최상급 + 명사 수식(형용사) → most eloquent'
+      },
+      {
+        id: 3, part: 'part1', partLabel: 'PART 1 · 특수 구문 (원급·비교급·최상급)',
+        q: 'The design team’s newest member is as (     ) as some of the older members.',
+        options: ['competently', 'competent', 'more competent', 'most competent'],
+        ans: 1,
+        clueSentence: 'The design team’s newest member <span class="clue-circle">is</span> <span class="clue-circle">as</span> ( <span class="text-[#EA002C] font-black">competent</span> ) <span class="clue-circle">as</span> some of the older members.',
+        formula: 'be동사 보어 자리 + as 원급(형용사) as → competent'
+      },
+      {
+        id: 4, part: 'part1', partLabel: 'PART 1 · 특수 구문 (원급·비교급·최상급)',
+        q: 'The convention will be attended by some of the (     ) politicians in the country.',
+        options: ['most prominent', 'prominence', 'more prominently', 'prominently'],
+        ans: 0,
+        clueSentence: 'The convention will be attended by some of <span class="clue-circle">the</span> ( <span class="text-[#EA002C] font-black">most prominent</span> ) <span class="clue-circle">politicians in the country</span>.',
+        formula: 'some of the + 최상급 + 복수명사 + in 범위 → most prominent'
+      },
+      {
+        id: 5, part: 'part1', partLabel: 'PART 1 · 특수 구문 (원급·비교급·최상급)',
+        q: 'Pillhurst Express is as (     ) to client requests as larger courier companies.',
+        options: ['most responsive', 'responsive', 'responsiveness', 'responsively'],
+        ans: 1,
+        clueSentence: 'Pillhurst Express <span class="clue-circle">is</span> <span class="clue-circle">as</span> ( <span class="text-[#EA002C] font-black">responsive</span> ) to client requests <span class="clue-circle">as</span> larger courier companies.',
+        formula: 'be동사 보어 자리 + as 원급(형용사) as → responsive'
+      },
+      {
+        id: 6, part: 'part1', partLabel: 'PART 1 · 특수 구문 (원급·비교급·최상급)',
+        q: 'Outsourcing the billing procedures is considerably cheaper (     ) performing the work in-house.',
+        options: ['within', 'between', 'than', 'to'],
+        ans: 2,
+        clueSentence: 'Outsourcing the billing procedures is considerably <span class="clue-circle">cheaper</span> ( <span class="text-[#EA002C] font-black">than</span> ) performing the work in-house.',
+        formula: '비교급(-er) 짝꿍 접속사 → than'
+      },
+      {
+        id: 7, part: 'part1', partLabel: 'PART 1 · 특수 구문 (원급·비교급·최상급)',
+        q: 'These days, government inspectors examine factory machinery even (     ) than before.',
+        options: ['more careful', 'most careful', 'most carefully', 'more carefully'],
+        ans: 3,
+        clueSentence: 'These days, government inspectors <span class="clue-circle">examine</span> factory machinery <span class="clue-circle">even</span> ( <span class="text-[#EA002C] font-black">more carefully</span> ) <span class="clue-circle">than</span> before.',
+        formula: '일반동사(examine) 수식 부사 + even 비교급 than → more carefully'
+      },
+      {
+        id: 8, part: 'part1', partLabel: 'PART 1 · 특수 구문 (원급·비교급·최상급)',
+        q: 'Ravenbam Tower is the (     ) of all structures in Attium City.',
+        options: ['higher', 'high', 'highest', 'highly'],
+        ans: 2,
+        clueSentence: 'Ravenbam Tower is <span class="clue-circle">the</span> ( <span class="text-[#EA002C] font-black">highest</span> ) <span class="clue-circle">of all structures</span> in Attium City.',
+        formula: 'the + 최상급 + of all 복수명사 → highest'
+      },
+      {
+        id: 9, part: 'part1', partLabel: 'PART 1 · 특수 구문 (원급·비교급·최상급)',
+        q: 'Rainbow Florist features the (     ) roses and tulips in the entire region.',
+        options: ['freshly', 'fresher', 'freshest', 'fresh'],
+        ans: 2,
+        clueSentence: 'Rainbow Florist features <span class="clue-circle">the</span> ( <span class="text-[#EA002C] font-black">freshest</span> ) <span class="clue-circle">roses and tulips in the entire region</span>.',
+        formula: 'the + 최상급 + 명사 수식 + in 범위 → freshest'
+      },
+      {
+        id: 10, part: 'part1', partLabel: 'PART 1 · 특수 구문 (원급·비교급·최상급)',
+        q: 'Extech mobile phones are much (     ) than those of its competitors and offer the latest in wireless technology.',
+        options: ['slim', 'slimmer', 'slimmest', 'slimly'],
+        ans: 1,
+        clueSentence: 'Extech mobile phones are <span class="clue-circle">much</span> ( <span class="text-[#EA002C] font-black">slimmer</span> ) <span class="clue-circle">than</span> those of its competitors...',
+        formula: '비교급 강조(much) + 비교급 + than → slimmer'
+      },
+      {
+        id: 11, part: 'part1', partLabel: 'PART 1 · 특수 구문 (원급·비교급·최상급)',
+        q: 'Journalists from The Montgomery Gazette gathered (     ) information about the scandal as the police department did.',
+        options: ['more than', 'as much', 'as many', 'the most'],
+        ans: 1,
+        clueSentence: '...gathered ( <span class="text-[#EA002C] font-black">as much</span> ) <span class="clue-circle">information</span> about the scandal <span class="clue-circle">as</span> the police department did.',
+        formula: '불가산명사(information) + as much 명사 as → as much'
+      },
+      {
+        id: 12, part: 'part1', partLabel: 'PART 1 · 특수 구문 (원급·비교급·최상급)',
+        q: 'Ms. Scott’s speech at the technology conference was (     ) longer than the keynote address.',
+        options: ['too', 'so', 'even', 'very'],
+        ans: 2,
+        clueSentence: 'Ms. Scott’s speech at the technology conference was ( <span class="text-[#EA002C] font-black">even</span> ) <span class="clue-circle">longer than</span> the keynote address.',
+        formula: '비교급 강조 부사(much, even, still, far, a lot) → even (very/too/so 불가)'
+      },
+      {
+        id: 13, part: 'part1', partLabel: 'PART 1 · 특수 구문 (원급·비교급·최상급)',
+        q: 'Big Travels is (     ) than any of its competitors.',
+        options: ['rapidly', 'more rapidly', 'most rapidly', 'rapidness'],
+        ans: 1,
+        clueSentence: 'Big Travels is ( <span class="text-[#EA002C] font-black">more rapidly</span> ) <span class="clue-circle">than</span> any of its competitors.',
+        formula: '비교급 + than any of its competitors → more rapidly'
+      },
+      {
+        id: 14, part: 'part1', partLabel: 'PART 1 · 특수 구문 (원급·비교급·최상급)',
+        q: 'No one on the team works (     ) than Mr. Murphy.',
+        options: ['hard', 'harder', 'hardest', 'hardly'],
+        ans: 1,
+        clueSentence: 'No one on the team <span class="clue-circle">works</span> ( <span class="text-[#EA002C] font-black">harder</span> ) <span class="clue-circle">than</span> Mr. Murphy.',
+        formula: '동사(works) 수식 + 비교급 + than → harder'
+      },
+      {
+        id: 15, part: 'part1', partLabel: 'PART 1 · 특수 구문 (원급·비교급·최상급)',
+        q: 'Mr. Tratoni is the (     ) designer in the country.',
+        options: ['greater', 'great', 'greatest', 'greatly'],
+        ans: 2,
+        clueSentence: 'Mr. Tratoni is <span class="clue-circle">the</span> ( <span class="text-[#EA002C] font-black">greatest</span> ) <span class="clue-circle">designer in the country</span>.',
+        formula: 'the + 최상급 + 명사 + in 범위 → greatest'
+      },
+
+      // PART 2: 시제 16~34
+      {
+        id: 16, part: 'part2', partLabel: 'PART 2 · 동사의 시제',
+        q: 'A few international flights now (     ) the airport every day.',
+        options: ['leave', 'will leave', 'leaves', 'left'],
+        ans: 0,
+        clueSentence: '<span class="clue-circle">A few international flights</span> now ( <span class="text-[#EA002C] font-black">leave</span> ) the airport <span class="clue-circle">every day</span>.',
+        formula: '반복 습관(every day) 현재시제 + 복수주어(flights) → leave'
+      },
+      {
+        id: 17, part: 'part2', partLabel: 'PART 2 · 동사의 시제',
+        q: 'Yesterday, Avant Office Supplies (     ) the government’s approval to open a new branch.',
+        options: ['obtained', 'has obtained', 'is obtaining', 'obtain'],
+        ans: 0,
+        clueSentence: '<span class="clue-circle">Yesterday</span>, Avant Office Supplies ( <span class="text-[#EA002C] font-black">obtained</span> ) the government’s approval...',
+        formula: '명백한 과거 시점(Yesterday) → 단순과거 obtained'
+      },
+      {
+        id: 18, part: 'part2', partLabel: 'PART 2 · 동사의 시제',
+        q: 'To prevent accidents, the factory (     ) a new set of safety procedures last month.',
+        options: ['suggests', 'suggest', 'suggested', 'is suggesting'],
+        ans: 2,
+        clueSentence: '...the factory ( <span class="text-[#EA002C] font-black">suggested</span> ) a new set of safety procedures <span class="clue-circle">last month</span>.',
+        formula: '명백한 과거 시점(last month) → 단순과거 suggested'
+      },
+      {
+        id: 19, part: 'part2', partLabel: 'PART 2 · 동사의 시제',
+        q: 'Next fall, the Metro Art Museum (     ) local and national artists.',
+        options: ['will exhibit', 'exhibit', 'exhibiting', 'exhibited'],
+        ans: 0,
+        clueSentence: '<span class="clue-circle">Next fall</span>, the Metro Art Museum ( <span class="text-[#EA002C] font-black">will exhibit</span> ) local and national artists.',
+        formula: '미래 시점(Next fall) → 미래시제 will exhibit'
+      },
+      {
+        id: 20, part: 'part2', partLabel: 'PART 2 · 동사의 시제',
+        q: 'Usually, every editor of Weekly Issue (     ) busy on Fridays.',
+        options: ['is', 'been', 'will be', 'are'],
+        ans: 0,
+        clueSentence: '<span class="clue-circle">Usually</span>, <span class="clue-circle">every editor</span> of Weekly Issue ( <span class="text-[#EA002C] font-black">is</span> ) busy <span class="clue-circle">on Fridays</span>.',
+        formula: 'every + 단수명사(단수취급) + 반복 현재(Usually/on Fridays) → is'
+      },
+      {
+        id: 21, part: 'part2', partLabel: 'PART 2 · 동사의 시제',
+        q: 'The general manager (     ) China two weeks ago for the regular factory inspection.',
+        options: ['will visit', 'visits', 'visited', 'visit'],
+        ans: 2,
+        clueSentence: 'The general manager ( <span class="text-[#EA002C] font-black">visited</span> ) China <span class="clue-circle">two weeks ago</span>...',
+        formula: '명백한 과거 시점(two weeks ago) → 단순과거 visited'
+      },
+      {
+        id: 22, part: 'part2', partLabel: 'PART 2 · 동사의 시제',
+        q: 'A real estate agent (     ) to appraise the building next week.',
+        options: ['came', 'is coming', 'coming', 'had come'],
+        ans: 1,
+        clueSentence: 'A real estate agent ( <span class="text-[#EA002C] font-black">is coming</span> ) to appraise the building <span class="clue-circle">next week</span>.',
+        formula: '확정된 미래 일정(next week) → 현재진행형 미래대용 is coming'
+      },
+      {
+        id: 23, part: 'part2', partLabel: 'PART 2 · 동사의 시제',
+        q: 'Ms. Stanley (     ) her new position as head of finances last Monday.',
+        options: ['is starting', 'to start', 'will start', 'started'],
+        ans: 3,
+        clueSentence: 'Ms. Stanley ( <span class="text-[#EA002C] font-black">started</span> ) her new position as head of finances <span class="clue-circle">last Monday</span>.',
+        formula: '명백한 과거 시점(last Monday) → 단순과거 started'
+      },
+      {
+        id: 24, part: 'part2', partLabel: 'PART 2 · 동사의 시제',
+        q: 'With great excitement, Mr. Thompson (     ) yesterday that the company’s stocks are at an all-time high.',
+        options: ['announce', 'announces', 'announcing', 'announced'],
+        ans: 3,
+        clueSentence: '...Mr. Thompson ( <span class="text-[#EA002C] font-black">announced</span> ) <span class="clue-circle">yesterday</span> that the company’s stocks are at an all-time high.',
+        formula: '명백한 과거 시점(yesterday) → 단순과거 announced'
+      },
+      {
+        id: 25, part: 'part2', partLabel: 'PART 2 · 동사의 시제',
+        q: 'Several of the company’s programmers (     ) to attend an IT workshop tomorrow.',
+        options: ['went', 'are going', 'go', 'is going'],
+        ans: 1,
+        clueSentence: '<span class="clue-circle">Several</span> of the company’s <span class="clue-circle">programmers</span> ( <span class="text-[#EA002C] font-black">are going</span> ) <span class="clue-circle">to attend</span> an IT workshop <span class="clue-circle">tomorrow</span>.',
+        formula: '복수주어(Several ~ programmers) + be going to(tomorrow) → are going'
+      },
+      {
+        id: 26, part: 'part2', partLabel: 'PART 2 · 동사의 시제',
+        q: 'The Barnes family (     ) Barnes Manufacturing Company for seventy years.',
+        options: ['operates', 'has operated', 'had operated', 'operated'],
+        ans: 1,
+        clueSentence: 'The Barnes family ( <span class="text-[#EA002C] font-black">has operated</span> ) Barnes Manufacturing Company <span class="clue-circle">for seventy years</span>.',
+        formula: 'for + 기간(70년 동안 계속) → 현재완료 has operated'
+      },
+      {
+        id: 27, part: 'part2', partLabel: 'PART 2 · 동사의 시제',
+        q: 'Ms. Hanson (     ) filling out the application before the doctor was ready.',
+        options: ['had finished', 'finishes', 'is finishing', 'has finished'],
+        ans: 0,
+        clueSentence: 'Ms. Hanson ( <span class="text-[#EA002C] font-black">had finished</span> ) filling out the application <span class="clue-circle">before</span> the doctor <span class="clue-circle">was</span> ready.',
+        formula: 'before + 과거시제(was)보다 먼저 일어난 일 → 과거완료 had finished'
+      },
+      {
+        id: 28, part: 'part2', partLabel: 'PART 2 · 동사의 시제',
+        q: 'By three o’clock tomorrow, the manager (     ) the building’s utility bill.',
+        options: ['paid', 'will have paid', 'is going to pay', 'pays'],
+        ans: 1,
+        clueSentence: '<span class="clue-circle">By three o’clock tomorrow</span>, the manager ( <span class="text-[#EA002C] font-black">will have paid</span> ) the building’s utility bill.',
+        formula: 'By + 미래 시점(내일 3시까지 완료) → 미래완료 will have paid'
+      },
+      {
+        id: 29, part: 'part2', partLabel: 'PART 2 · 동사의 시제',
+        q: 'Since he was hired 10 years ago, Mr. Horton (     ) to new departments several times.',
+        options: ['has transferred', 'is transferring', 'transfers', 'transferred'],
+        ans: 0,
+        clueSentence: '<span class="clue-circle">Since</span> he was hired 10 years ago, Mr. Horton ( <span class="text-[#EA002C] font-black">has transferred</span> ) to new departments <span class="clue-circle">several times</span>.',
+        formula: 'Since + 과거시점 ~ 현재까지(several times) → 현재완료 has transferred'
+      },
+      {
+        id: 30, part: 'part2', partLabel: 'PART 2 · 동사의 시제',
+        q: 'Rounders, Inc., a furniture retailer, (     ) about the prices before it placed an order.',
+        options: ['inquires', 'had inquired', 'will have inquired', 'would be inquiring'],
+        ans: 1,
+        clueSentence: 'Rounders, Inc., a furniture retailer, ( <span class="text-[#EA002C] font-black">had inquired</span> ) about the prices <span class="clue-circle">before</span> it <span class="clue-circle">placed</span> an order.',
+        formula: 'before + 과거동사(placed) 이전 동작 → 과거완료 had inquired'
+      },
+      {
+        id: 31, part: 'part2', partLabel: 'PART 2 · 동사의 시제',
+        q: 'Stan Doering (     ) his first major film production by the end of next year.',
+        options: ['completed', 'completes', 'had completed', 'will have completed'],
+        ans: 3,
+        clueSentence: 'Stan Doering ( <span class="text-[#EA002C] font-black">will have completed</span> ) his first major film production <span class="clue-circle">by the end of next year</span>.',
+        formula: 'by + 미래 시점(내년 말까지 완료) → 미래완료 will have completed'
+      },
+      {
+        id: 32, part: 'part2', partLabel: 'PART 2 · 동사의 시제',
+        q: 'Over the past year, residents of Linsville (     ) more than $10,000 to local charities.',
+        options: ['is donating', 'have donated', 'donate', 'will donate'],
+        ans: 1,
+        clueSentence: '<span class="clue-circle">Over the past year</span>, <span class="clue-circle">residents</span> of Linsville ( <span class="text-[#EA002C] font-black">have donated</span> ) more than $10,000...',
+        formula: 'Over the past year(지난 1년간 지속) + 복수주어 → 현재완료 have donated'
+      },
+      {
+        id: 33, part: 'part2', partLabel: 'PART 2 · 동사의 시제',
+        q: 'Since its launch last year, the van (     ) to the top of the domestic market.',
+        options: ['will rise', 'will be rising', 'rises', 'has risen'],
+        ans: 3,
+        clueSentence: '<span class="clue-circle">Since</span> its launch last year, the van ( <span class="text-[#EA002C] font-black">has risen</span> ) to the top of the domestic market.',
+        formula: 'Since + 과거시점 → 현재완료 has risen'
+      },
+      {
+        id: 34, part: 'part2', partLabel: 'PART 2 · 동사의 시제',
+        q: 'Before he asked to speak to the manager, the client (     ) a refund from the cashier.',
+        options: ['requests', 'will request', 'had requested', 'is requesting'],
+        ans: 2,
+        clueSentence: '<span class="clue-circle">Before</span> he <span class="clue-circle">asked</span> to speak to the manager, the client ( <span class="text-[#EA002C] font-black">had requested</span> ) a refund...',
+        formula: 'Before + 과거동사(asked) 이전 사건 → 과거완료 had requested'
+      },
+
+      // PART 3: 동명사 35~58
+      {
+        id: 35, part: 'part3', partLabel: 'PART 3 · 동명사 및 명사 구별',
+        q: 'Conducting customer surveys (     ) companies to obtain valuable feedback.',
+        options: ['allow', 'allows', 'is allowed', 'allowing'],
+        ans: 1,
+        clueSentence: '<span class="clue-circle">Conducting</span> customer surveys ( <span class="text-[#EA002C] font-black">allows</span> ) <span class="clue-circle">companies to obtain</span> valuable feedback.',
+        formula: '동명사 주어(Conducting ~)는 단수취급 + 능동(목적어 존재) → allows'
+      },
+      {
+        id: 36, part: 'part3', partLabel: 'PART 3 · 동명사 및 명사 구별',
+        q: '(     ) the trust of its clients is important to Fidelis Industries.',
+        options: ['Maintained', 'Maintenance', 'Maintaining', 'Maintain'],
+        ans: 2,
+        clueSentence: '( <span class="text-[#EA002C] font-black">Maintaining</span> ) <span class="clue-circle">the trust of its clients</span> <span class="clue-circle">is</span> important to Fidelis Industries.',
+        formula: '주어 자리 + 뒤에 목적어(the trust ~) 동반 → 동명사 Maintaining'
+      },
+      {
+        id: 37, part: 'part3', partLabel: 'PART 3 · 동명사 및 명사 구별',
+        q: 'Mr. Quinn recommends (     ) recycled products to help protect the environment.',
+        options: ['purchasing', 'to purchase', 'purchased', 'purchase'],
+        ans: 0,
+        clueSentence: 'Mr. Quinn <span class="clue-circle">recommends</span> ( <span class="text-[#EA002C] font-black">purchasing</span> ) recycled products...',
+        formula: 'recommend + 동명사(-ing) 목적어 전용 동사 → purchasing'
+      },
+      {
+        id: 38, part: 'part3', partLabel: 'PART 3 · 동명사 및 명사 구별',
+        q: 'To prevent accidents, avoid (     ) the machine near water or wet surfaces.',
+        options: ['operation', 'operated', 'operating', 'operate'],
+        ans: 2,
+        clueSentence: 'To prevent accidents, <span class="clue-circle">avoid</span> ( <span class="text-[#EA002C] font-black">operating</span> ) <span class="clue-circle">the machine</span> near water...',
+        formula: 'avoid + 동명사(-ing) 목적어 전용 동사 → operating'
+      },
+      {
+        id: 39, part: 'part3', partLabel: 'PART 3 · 동명사 및 명사 구별',
+        q: 'Ms. Traynor is used to (     ) with customer complaints over the phone.',
+        options: ['deal', 'dealing', 'dealt', 'deals'],
+        ans: 1,
+        clueSentence: 'Ms. Traynor <span class="clue-circle">is used to</span> ( <span class="text-[#EA002C] font-black">dealing</span> ) with customer complaints...',
+        formula: 'be used to(~에 익숙하다) + 동명사(-ing) (to는 전치사) → dealing'
+      },
+      {
+        id: 40, part: 'part3', partLabel: 'PART 3 · 동명사 및 명사 구별',
+        q: 'Ms. Bora was busy (     ) the survey results all week.',
+        options: ['analyzing', 'analyze', 'analysis', 'analytic'],
+        ans: 0,
+        clueSentence: 'Ms. Bora <span class="clue-circle">was busy</span> ( <span class="text-[#EA002C] font-black">analyzing</span> ) the survey results all week.',
+        formula: 'be busy + 동명사(-ing) (~하느라 바쁘다) → analyzing'
+      },
+      {
+        id: 41, part: 'part3', partLabel: 'PART 3 · 동명사 및 명사 구별',
+        q: 'The board delayed (     ) the advertising firm’s headquarters to New York.',
+        options: ['relocate', 'has relocated', 'relocating', 'is relocating'],
+        ans: 2,
+        clueSentence: 'The board <span class="clue-circle">delayed</span> ( <span class="text-[#EA002C] font-black">relocating</span> ) the advertising firm’s headquarters...',
+        formula: 'delay + 동명사(-ing) 목적어 전용 동사 → relocating'
+      },
+      {
+        id: 42, part: 'part3', partLabel: 'PART 3 · 동명사 및 명사 구별',
+        q: 'The construction team finished (     ) a new subway exit on Forester Road.',
+        options: ['building', 'will build', 'build', 'builds'],
+        ans: 0,
+        clueSentence: 'The construction team <span class="clue-circle">finished</span> ( <span class="text-[#EA002C] font-black">building</span> ) a new subway exit...',
+        formula: 'finish + 동명사(-ing) 목적어 전용 동사 → building'
+      },
+      {
+        id: 43, part: 'part3', partLabel: 'PART 3 · 동명사 및 명사 구별',
+        q: 'Breetowne’s government officials are committed to (     ) the people to their fullest capacity.',
+        options: ['served', 'serving', 'services', 'serves'],
+        ans: 1,
+        clueSentence: 'Breetowne’s government officials <span class="clue-circle">are committed to</span> ( <span class="text-[#EA002C] font-black">serving</span> ) <span class="clue-circle">the people</span>...',
+        formula: 'be committed to(~에 헌신하다) + 동명사(-ing) (to는 전치사) → serving'
+      },
+      {
+        id: 44, part: 'part3', partLabel: 'PART 3 · 동명사 및 명사 구별',
+        q: 'Mr. Park had some difficulty (     ) to his new job, as he had never worked in the field.',
+        options: ['adjusting', 'adjustment', 'adjust', 'adjusted'],
+        ans: 0,
+        clueSentence: 'Mr. Park <span class="clue-circle">had some difficulty</span> ( <span class="text-[#EA002C] font-black">adjusting</span> ) to his new job...',
+        formula: 'have difficulty + 동명사(-ing) (~하는 데 어려움을 겪다) → adjusting'
+      },
+      {
+        id: 45, part: 'part3', partLabel: 'PART 3 · 동명사 및 명사 구별',
+        q: 'Management should consider (     ) the company’s old computers with new ones.',
+        options: ['replacing', 'replacement', 'replace', 'replaced'],
+        ans: 0,
+        clueSentence: 'Management should <span class="clue-circle">consider</span> ( <span class="text-[#EA002C] font-black">replacing</span> ) <span class="clue-circle">the company’s old computers</span>...',
+        formula: 'consider + 동명사(-ing) 목적어 전용 동사 → replacing'
+      },
+      {
+        id: 46, part: 'part3', partLabel: 'PART 3 · 동명사 및 명사 구별',
+        q: 'Every day, the investor reads articles about new (     ) in modern technology.',
+        options: ['develop', 'developed', 'development', 'developing'],
+        ans: 2,
+        clueSentence: '...reads articles about <span class="clue-circle">new</span> ( <span class="text-[#EA002C] font-black">development</span> ) <span class="clue-circle">in modern technology</span>.',
+        formula: '형용사(new) 수식 + 뒤 목적어 없음 → 순수 명사 development'
+      },
+      {
+        id: 47, part: 'part3', partLabel: 'PART 3 · 동명사 및 명사 구별',
+        q: 'The county government depends on donations from local businesses for (     ) historical buildings.',
+        options: ['maintaining', 'to maintain', 'maintains', 'maintenance'],
+        ans: 0,
+        clueSentence: '...depends on donations from local businesses <span class="clue-circle">for</span> ( <span class="text-[#EA002C] font-black">maintaining</span> ) <span class="clue-circle">historical buildings</span>.',
+        formula: '전치사(for) 뒤 + 목적어(historical buildings) 동반 → 동명사 maintaining'
+      },
+      {
+        id: 48, part: 'part3', partLabel: 'PART 3 · 동명사 및 명사 구별',
+        q: 'Starting in May, the program updates will begin (     ) the newest version of the software.',
+        options: ['supportive', 'supporting', 'supported', 'support'],
+        ans: 1,
+        clueSentence: '...the program updates <span class="clue-circle">will begin</span> ( <span class="text-[#EA002C] font-black">supporting</span> ) <span class="clue-circle">the newest version</span>...',
+        formula: 'begin + 동명사(-ing) / to부정사 목적어 → supporting'
+      },
+      {
+        id: 49, part: 'part3', partLabel: 'PART 3 · 동명사 및 명사 구별',
+        q: 'Applicants should submit three letters of (     ) with their application forms.',
+        options: ['to recommend', 'recommended', 'recommendation', 'recommending'],
+        ans: 2,
+        clueSentence: 'Applicants should submit <span class="clue-circle">three letters of</span> ( <span class="text-[#EA002C] font-black">recommendation</span> ) with their application forms.',
+        formula: '전치사(of) 뒤 + 목적어 없음(letters of recommendation = 추천서) → 명사 recommendation'
+      },
+      {
+        id: 50, part: 'part3', partLabel: 'PART 3 · 동명사 및 명사 구별',
+        q: 'A front desk employee’s duties include (     ) guest room reservation in the hotel’s database.',
+        options: ['confirmation', 'confirms', 'confirming', 'confirmed'],
+        ans: 2,
+        clueSentence: 'A front desk employee’s duties <span class="clue-circle">include</span> ( <span class="text-[#EA002C] font-black">confirming</span> ) <span class="clue-circle">guest room reservation</span>...',
+        formula: 'include + 동명사(-ing) 목적어 전용 동사 → confirming'
+      },
+      {
+        id: 51, part: 'part3', partLabel: 'PART 3 · 동명사 및 명사 구별',
+        q: '(     ) deleted files is sometimes possible if you contact the IT department.',
+        options: ['Recover', 'Recovery', 'Recovered', 'Recovering'],
+        ans: 3,
+        clueSentence: '( <span class="text-[#EA002C] font-black">Recovering</span> ) <span class="clue-circle">deleted files</span> <span class="clue-circle">is</span> sometimes possible...',
+        formula: '주어 자리 + 목적어(deleted files) 동반 → 동명사 Recovering'
+      },
+      {
+        id: 52, part: 'part3', partLabel: 'PART 3 · 동명사 및 명사 구별',
+        q: 'Ms. Peters will receive the (     ) for her magazine article next Monday.',
+        options: ['paying', 'pays', 'payment', 'paid'],
+        ans: 2,
+        clueSentence: 'Ms. Peters will receive <span class="clue-circle">the</span> ( <span class="text-[#EA002C] font-black">payment</span> ) <span class="clue-circle">for</span> her magazine article...',
+        formula: '정관사(the) 뒤 + 목적어 없음 → 순수 명사 payment'
+      },
+      {
+        id: 53, part: 'part3', partLabel: 'PART 3 · 동명사 및 명사 구별',
+        q: 'Employees expressed interest in (     ) a foreign language in preparation for business trips overseas.',
+        options: ['learning', 'learn', 'to learn', 'be learned'],
+        ans: 0,
+        clueSentence: 'Employees expressed interest <span class="clue-circle">in</span> ( <span class="text-[#EA002C] font-black">learning</span> ) <span class="clue-circle">a foreign language</span>...',
+        formula: '전치사(in) 뒤 + 목적어(a foreign language) 동반 → 동명사 learning'
+      },
+      {
+        id: 54, part: 'part3', partLabel: 'PART 3 · 동명사 및 명사 구별',
+        q: 'As a travel agent, Thomas Wilkinson’s job involves (     ) itineraries to check for scheduling problems.',
+        options: ['to reviewing', 'reviewing', 'reviewed', 'review'],
+        ans: 1,
+        clueSentence: '...Thomas Wilkinson’s job <span class="clue-circle">involves</span> ( <span class="text-[#EA002C] font-black">reviewing</span> ) <span class="clue-circle">itineraries</span>...',
+        formula: 'involve + 동명사(-ing) 목적어 전용 동사 → reviewing'
+      },
+      {
+        id: 55, part: 'part3', partLabel: 'PART 3 · 동명사 및 명사 구별',
+        q: '(     ) to articles from past issues are handled by the science journal’s chief editor, Mr. Kang.',
+        options: ['Corrections', 'Correct', 'Correcting', 'Corrected'],
+        ans: 0,
+        clueSentence: '( <span class="text-[#EA002C] font-black">Corrections</span> ) to articles from past issues <span class="clue-circle">are</span> handled by...',
+        formula: '복수동사(are)와 수일치하는 복수명사 주어 → Corrections'
+      },
+      {
+        id: 56, part: 'part3', partLabel: 'PART 3 · 동명사 및 명사 구별',
+        q: 'Whizz Electronic Goods will continue (     ) its e-reader despite the item’s increasingly poor sales.',
+        options: ['is stocking', 'stock', 'has stocked', 'stocking'],
+        ans: 3,
+        clueSentence: 'Whizz Electronic Goods <span class="clue-circle">will continue</span> ( <span class="text-[#EA002C] font-black">stocking</span> ) <span class="clue-circle">its e-reader</span>...',
+        formula: 'continue + 동명사(-ing) / to부정사 목적어 → stocking'
+      },
+      {
+        id: 57, part: 'part3', partLabel: 'PART 3 · 동명사 및 명사 구별',
+        q: 'Mr. Rooney was given the responsibility of (     ) an ideal venue for the company banquet.',
+        options: ['find', 'to find', 'finding', 'found'],
+        ans: 2,
+        clueSentence: '...was given the responsibility <span class="clue-circle">of</span> ( <span class="text-[#EA002C] font-black">finding</span> ) <span class="clue-circle">an ideal venue</span>...',
+        formula: '전치사(of) 뒤 + 목적어(an ideal venue) 동반 → 동명사 finding'
+      },
+      {
+        id: 58, part: 'part3', partLabel: 'PART 3 · 동명사 및 명사 구별',
+        q: 'The directors postponed (     ) an additional members to their board.',
+        options: ['to appoint', 'appointing', 'appointed', 'appoint'],
+        ans: 1,
+        clueSentence: 'The directors <span class="clue-circle">postponed</span> ( <span class="text-[#EA002C] font-black">appointing</span> ) an additional members to their board.',
+        formula: 'postpone + 동명사(-ing) 목적어 전용 동사 → appointing'
+      }
+    ];
+
+    // =========================================================================
+    // 2. HIGH-RES OFFSCREEN CANVAS ICON + PWA MANIFEST + SERVICE WORKER
+    // =========================================================================
+    let deferredInstallPrompt = null;
+
+    function generateAppIconDataUrl(size) {
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+
+      const r = size * 0.22;
+      // Crisp pure white base rounded tile
+      ctx.beginPath();
+      ctx.moveTo(r, 0);
+      ctx.lineTo(size - r, 0);
+      ctx.quadraticCurveTo(size, 0, size, r);
+      ctx.lineTo(size, size - r);
+      ctx.quadraticCurveTo(size, size, size - r, size);
+      ctx.lineTo(r, size);
+      ctx.quadraticCurveTo(0, size, 0, size - r);
+      ctx.lineTo(0, r);
+      ctx.quadraticCurveTo(0, 0, r, 0);
+      ctx.closePath();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fill();
+
+      // Inner SK Red -> SK Orange futuristic gradient emblem tile
+      const pad = size * 0.08;
+      const innerSize = size - pad * 2;
+      const ir = size * 0.17;
+      ctx.beginPath();
+      ctx.moveTo(pad + ir, pad);
+      ctx.lineTo(pad + innerSize - ir, pad);
+      ctx.quadraticCurveTo(pad + innerSize, pad, pad + innerSize, pad + ir);
+      ctx.lineTo(pad + innerSize, pad + innerSize - ir);
+      ctx.quadraticCurveTo(pad + innerSize, pad + innerSize, pad + innerSize - ir, pad + innerSize);
+      ctx.lineTo(pad + ir, pad + innerSize);
+      ctx.quadraticCurveTo(pad, pad + innerSize, pad, pad + innerSize - ir);
+      ctx.lineTo(pad, pad + ir);
+      ctx.quadraticCurveTo(pad, pad, pad + ir, pad);
+      ctx.closePath();
+
+      const grad = ctx.createLinearGradient(pad, pad, pad + innerSize, pad + innerSize);
+      grad.addColorStop(0, '#EA002C');
+      grad.addColorStop(0.58, '#F47725');
+      grad.addColorStop(1, '#FF9B42');
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      // Subtle futuristic circuit ring glow
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.28)';
+      ctx.lineWidth = Math.max(2, size * 0.012);
+      ctx.beginPath();
+      ctx.arc(size * 0.5, size * 0.5, innerSize * 0.41, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Top "SK hynix" label
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.font = `800 ${Math.round(size * 0.125)}px Inter, sans-serif`;
+      ctx.fillText('SK hynix', size * 0.5, size * 0.30);
+
+      // Bold "A+" Hero Emblem
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = `900 ${Math.round(size * 0.36)}px Inter, sans-serif`;
+      ctx.fillText('A+', size * 0.5, size * 0.58);
+
+      // Bottom "CBT 58" pill text
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.88)';
+      ctx.font = `700 ${Math.round(size * 0.095)}px Inter, sans-serif`;
+      ctx.fillText('FINAL CBT 58', size * 0.5, size * 0.81);
+
+      return canvas.toDataURL('image/png');
+    }
+
+    (function setupPWA() {
+      try {
+        const icon192 = generateAppIconDataUrl(192);
+        const icon512 = generateAppIconDataUrl(512);
+
+        const appleIcon = document.getElementById('apple-touch-icon');
+        if (appleIcon) appleIcon.href = icon192;
+
+        const favicon = document.getElementById('favicon-link');
+        if (favicon) favicon.href = icon192;
+
+        const modalPreview = document.getElementById('modal-app-icon-preview');
+        if (modalPreview) modalPreview.src = icon192;
+
+        const manifestData = {
+          name: 'SK hynix | 너의 A+을 위하여 - 영어 기말고사 실전 CBT',
+          short_name: '너의 A+ CBT',
+          description: '에너지산업설비과 영어 기말고사 58문항 실전 모바일 CBT',
+          start_url: window.location.href,
+          display: 'standalone',
+          orientation: 'portrait',
+          background_color: '#FFFFFF',
+          theme_color: '#F47725',
+          icons: [
+            { src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+            { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+          ]
+        };
+
+        const manifestBlob = new Blob([JSON.stringify(manifestData)], { type: 'application/manifest+json' });
+        const manifestUrl = URL.createObjectURL(manifestBlob);
+        const manifestLink = document.getElementById('pwa-manifest');
+        if (manifestLink) manifestLink.href = manifestUrl;
+
+        // Lightweight Blob Service Worker for installability criteria
+        if ('serviceWorker' in navigator) {
+          const swCode = `
+            self.addEventListener('install', (e) => self.skipWaiting());
+            self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
+            self.addEventListener('fetch', (e) => {
+              e.respondWith(fetch(e.request).catch(() => new Response('', { status: 200 })));
+            });
+          `;
+          const swBlob = new Blob([swCode], { type: 'application/javascript' });
+          const swUrl = URL.createObjectURL(swBlob);
+          navigator.serviceWorker.register(swUrl).catch(() => {});
+        }
+      } catch (err) {
+        console.warn('PWA setup fallback:', err);
+      }
+
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        const homeBadge = document.getElementById('home-install-badge');
+        if (homeBadge) homeBadge.textContent = '원터치 설치 가능';
+        const nativeBtn = document.getElementById('btn-pwa-native-install');
+        if (nativeBtn) nativeBtn.classList.remove('hidden');
+      });
+
+      window.addEventListener('appinstalled', () => {
+        deferredInstallPrompt = null;
+        const homeBadge = document.getElementById('home-install-badge');
+        if (homeBadge) homeBadge.textContent = '설치 완료 ✓';
+        closeModal('modal-pwa');
+      });
+    })();
+
+    async function handleInstallAction() {
+      if (deferredInstallPrompt) {
+        try {
+          deferredInstallPrompt.prompt();
+          const choice = await deferredInstallPrompt.userChoice;
+          if (choice && choice.outcome === 'accepted') {
+            deferredInstallPrompt = null;
+            return;
+          }
+        } catch (e) {}
+      }
+      openSmartInstallModal();
+    }
+
+    function openSmartInstallModal() {
+      const ua = navigator.userAgent || '';
+      const isIOS = /iPad|iPhone|iPod/.test(ua) && !window.MSStream;
+      const isAndroid = /Android/i.test(ua);
+      const isInApp = /KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line|DaumApps/i.test(ua);
+
+      const detectLabel = document.getElementById('device-detect-label');
+      const inappBox = document.getElementById('inapp-warning-box');
+      const iosCard = document.getElementById('ios-guide-card');
+      const androidCard = document.getElementById('android-guide-card');
+      const iosBadge = document.getElementById('ios-rec-badge');
+      const androidBadge = document.getElementById('android-rec-badge');
+
+      inappBox.classList.toggle('hidden', !isInApp);
+      iosBadge.classList.add('hidden');
+      androidBadge.classList.add('hidden');
+
+      if (isIOS) {
+        detectLabel.textContent = isInApp ? '아이폰 (인앱 브라우저 감지됨)' : '아이폰 (iOS Safari 최적화)';
+        iosBadge.classList.remove('hidden');
+        iosCard.classList.add('border-[#F47725]', 'bg-orange-50/40');
+        androidCard.classList.remove('border-[#F47725]', 'bg-orange-50/40');
+      } else if (isAndroid) {
+        detectLabel.textContent = isInApp ? '갤럭시/안드로이드 (인앱 브라우저 감지됨)' : '갤럭시/안드로이드 (Chrome · 삼성인터넷)';
+        androidBadge.classList.remove('hidden');
+        androidCard.classList.add('border-[#F47725]', 'bg-orange-50/40');
+        iosCard.classList.remove('border-[#F47725]', 'bg-orange-50/40');
+      } else {
+        detectLabel.textContent = '모바일 & 데스크톱 브라우저 지원';
+      }
+
+      document.getElementById('modal-pwa').classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // 3. STATE MANAGEMENT & FISHER-YATES SHUFFLE QUEUE
+    // =========================================================================
+    const STORAGE_KEY = 'sk_hynix_aplus_cbt_v2';
+    const LETTERS = ['a', 'b', 'c', 'd'];
+
+    let state = {
+      screen: 'home',      // 'home' | 'cbt'
+      answers: {},         // { [qId]: selectedIdx }
+      wrongFlags: {},      // { [qId]: true }
+      category: 'all',     // 'all' | 'part1' | 'part2' | 'part3' | 'wrong'
+      randomMode: false,   // true | false
+      queueIds: [],        // Ordered array of question IDs for active queue
+      currentIndex: 0,
+      autoAdvance: true,
+      streak: 0,
+      showSummary: false
+    };
+
+    let autoAdvanceTimer = null;
+    let slideDirection = 'next';
+
+    function fisherYatesShuffle(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function getFilteredBaseIds(cat) {
+      if (cat === 'wrong') {
+        return QUESTIONS.filter((q) => {
+          const ans = state.answers[q.id];
+          const currentlyWrong = ans !== undefined && ans !== q.ans;
+          return currentlyWrong || Boolean(state.wrongFlags[q.id]);
+        }).map((q) => q.id);
+      }
+      if (cat === 'part1' || cat === 'part2' || cat === 'part3') {
+        return QUESTIONS.filter((q) => q.part === cat).map((q) => q.id);
+      }
+      return QUESTIONS.map((q) => q.id);
+    }
+
+    function rebuildQueue(resetIndex = true) {
+      const baseIds = getFilteredBaseIds(state.category);
+      state.queueIds = state.randomMode ? fisherYatesShuffle(baseIds) : baseIds;
+      if (resetIndex) {
+        state.currentIndex = 0;
+        state.showSummary = false;
+      } else if (state.currentIndex >= state.queueIds.length) {
+        state.currentIndex = Math.max(0, state.queueIds.length - 1);
+      }
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const p = JSON.parse(raw);
+          state.answers = p.answers || {};
+          state.wrongFlags = p.wrongFlags || {};
+          state.category = p.category || 'all';
+          state.randomMode = Boolean(p.randomMode);
+          state.autoAdvance = p.autoAdvance !== undefined ? p.autoAdvance : true;
+          state.streak = typeof p.streak === 'number' ? p.streak : 0;
+          if (Array.isArray(p.queueIds) && p.queueIds.length > 0) {
+            state.queueIds = p.queueIds;
+            state.currentIndex = typeof p.currentIndex === 'number' ? p.currentIndex : 0;
+          } else {
+            rebuildQueue(true);
+          }
+        } else {
+          rebuildQueue(true);
+        }
+      } catch (e) {
+        rebuildQueue(true);
+      }
+      // Always start on the SK hynix Home Screen on initial launch
+      state.screen = 'home';
+      state.showSummary = false;
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          answers: state.answers,
+          wrongFlags: state.wrongFlags,
+          category: state.category,
+          randomMode: state.randomMode,
+          queueIds: state.queueIds,
+          currentIndex: state.currentIndex,
+          autoAdvance: state.autoAdvance,
+          streak: state.streak
+        }));
+      } catch (e) {}
+    }
+
+    function clearAutoTimer() {
+      if (autoAdvanceTimer) {
+        clearTimeout(autoAdvanceTimer);
+        autoAdvanceTimer = null;
+      }
+    }
+
+    // =========================================================================
+    // 4. VIEW SWITCHING & RENDERING
+    // =========================================================================
+    function renderHomeView() {
+      let solved = 0;
+      let correct = 0;
+      QUESTIONS.forEach((q) => {
+        const ans = state.answers[q.id];
+        if (ans !== undefined) {
+          solved++;
+          if (ans === q.ans) correct++;
+        }
+      });
+      const wrongCount = getFilteredBaseIds('wrong').length;
+      const accuracy = solved > 0 ? Math.round((correct / solved) * 100) : 0;
+
+      document.getElementById('home-solved').textContent = solved;
+      document.getElementById('home-accuracy').textContent = accuracy;
+      document.getElementById('home-wrong').textContent = wrongCount;
+    }
+
+    function showHomeScreen() {
+      clearAutoTimer();
+      state.screen = 'home';
+      document.getElementById('cbt-view').classList.add('hidden');
+      document.getElementById('home-view').classList.remove('hidden');
+      renderHomeView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function enterCBTView(useRandom) {
+      clearAutoTimer();
+      state.screen = 'cbt';
+      state.showSummary = false;
+      if (typeof useRandom === 'boolean') {
+        state.randomMode = useRandom;
+        if (state.category === 'wrong' && getFilteredBaseIds('wrong').length === 0) {
+          state.category = 'all';
+        }
+        rebuildQueue(true);
+      } else if (state.queueIds.length === 0) {
+        rebuildQueue(true);
+      }
+      saveState();
+      document.getElementById('home-view').classList.add('hidden');
+      document.getElementById('cbt-view').classList.remove('hidden');
+      renderCBTStage();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function formatBlankSentence(qObj, userAns) {
+      if (userAns === undefined) {
+        return qObj.q.replace(
+          /\(\s+\)/,
+          `<span class="inline-block min-w-[74px] mx-1 px-2.5 py-0.5 rounded-xl bg-slate-100 border-2 border-dashed border-slate-300 text-slate-400 text-center font-bold align-baseline">&nbsp;&nbsp;&nbsp;&nbsp;</span>`
+        );
+      }
+      const correctWord = qObj.options[qObj.ans];
+      if (userAns === qObj.ans) {
+        return qObj.q.replace(
+          /\(\s+\)/,
+          `<span class="inline-block mx-1 px-3 py-0.5 rounded-xl bg-emerald-50 border border-emerald-400 text-emerald-700 font-extrabold">${correctWord}</span>`
+        );
+      }
+      return qObj.q.replace(
+        /\(\s+\)/,
+        `<span class="inline-block mx-1 px-3 py-0.5 rounded-xl bg-[#EA002C]/10 border border-[#EA002C] text-[#EA002C] font-extrabold">${correctWord}</span>`
+      );
+    }
+
+    function renderCBTHeaderAndDots() {
+      let solvedCount = 0;
+      let correctCount = 0;
+      let currentWrongCount = 0;
+
+      QUESTIONS.forEach((q) => {
+        const ans = state.answers[q.id];
+        if (ans !== undefined) {
+          solvedCount++;
+          if (ans === q.ans) correctCount++;
+          else currentWrongCount++;
+        }
+      });
+
+      const wrongTotal = getFilteredBaseIds('wrong').length;
+      document.getElementById('badge-wrong-cnt').textContent = wrongTotal;
+
+      // Category tabs active styles
+      document.querySelectorAll('.cat-tab').forEach((btn) => {
+        const isAct = btn.dataset.cat === state.category;
+        if (isAct) {
+          btn.className = 'cat-tab px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold shrink-0 bg-slate-900 text-white shadow-xs transition flex items-center gap-1';
+        } else {
+          btn.className = 'cat-tab px-2.5 py-1.5 rounded-xl text-[11px] font-bold shrink-0 bg-slate-100/90 text-slate-600 hover:text-slate-900 transition flex items-center gap-1';
+        }
+      });
+
+      // Random toggle & reshuffle visibility
+      const rndBtn = document.getElementById('btn-random-toggle');
+      const rndLabel = document.getElementById('random-label');
+      const reshuffleBtn = document.getElementById('btn-reshuffle');
+      if (state.randomMode) {
+        rndBtn.className = 'px-2 py-1.5 rounded-xl bg-[#F47725]/15 border border-[#F47725]/50 text-[#EA002C] text-[11px] font-black flex items-center gap-1 transition';
+        rndLabel.textContent = '랜덤 ON';
+        reshuffleBtn.classList.remove('hidden');
+      } else {
+        rndBtn.className = 'px-2 py-1.5 rounded-xl bg-slate-100 border border-slate-200/80 text-[11px] font-extrabold text-slate-700 flex items-center gap-1 transition';
+        rndLabel.textContent = '랜덤 OFF';
+        reshuffleBtn.classList.add('hidden');
+      }
+
+      // Auto-advance toggle
+      const autoBtn = document.getElementById('btn-auto-toggle');
+      const autoLabel = document.getElementById('auto-label');
+      if (state.autoAdvance) {
+        autoBtn.className = 'px-2 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-extrabold flex items-center gap-1 transition';
+        autoLabel.textContent = '자동 ON';
+      } else {
+        autoBtn.className = 'px-2 py-1.5 rounded-xl bg-slate-100 border border-slate-200/80 text-[11px] font-extrabold text-slate-600 flex items-center gap-1 transition';
+        autoLabel.textContent = '자동 OFF';
+      }
+
+      // Streak & Progress
+      const streakPill = document.getElementById('streak-pill');
+      if (state.streak >= 2) {
+        streakPill.classList.remove('hidden');
+        document.getElementById('streak-val').textContent = state.streak;
+      } else {
+        streakPill.classList.add('hidden');
+      }
+
+      const pct = Math.round((solvedCount / QUESTIONS.length) * 100);
+      document.getElementById('stat-correct').textContent = correctCount;
+      document.getElementById('progress-pct').textContent = pct;
+      document.getElementById('prog-correct').style.width = `${(correctCount / QUESTIONS.length) * 100}%`;
+      document.getElementById('prog-wrong').style.width = `${(currentWrongCount / QUESTIONS.length) * 100}%`;
+
+      // Dot Strip reflecting active queue order
+      const activeId = state.queueIds[state.currentIndex];
+      const dotStrip = document.getElementById('dot-strip');
+      dotStrip.innerHTML = state.queueIds.map((id, idx) => {
+        const qObj = QUESTIONS.find((item) => item.id === id);
+        const ans = state.answers[id];
+        const isCurrent = id === activeId && !state.showSummary;
+        let dotColor = 'bg-slate-200';
+        if (ans !== undefined) {
+          dotColor = ans === qObj.ans ? 'bg-emerald-500' : 'bg-[#EA002C]';
+        } else if (state.wrongFlags[id]) {
+          dotColor = 'bg-[#F47725]';
+        }
+        const ringClass = isCurrent ? 'ring-2 ring-slate-900 scale-125 w-3.5' : 'w-1.5';
+        return `<button type="button" onclick="jumpToQueueIndex(${idx})" title="Q${id}" class="h-1.5 ${ringClass} ${dotColor} rounded-full shrink-0 transition-all"></button>`;
+      }).join('');
+
+      const activeDotEl = dotStrip.querySelector('.ring-2');
+      if (activeDotEl) {
+        activeDotEl.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+      }
+    }
+
+    function renderCBTStage() {
+      // Sync wrong queue dynamically if in wrong category
+      if (state.category === 'wrong') {
+        const validWrongIds = new Set(getFilteredBaseIds('wrong'));
+        state.queueIds = state.queueIds.filter((id) => validWrongIds.has(id));
+        validWrongIds.forEach((id) => {
+          if (!state.queueIds.includes(id)) state.queueIds.push(id);
+        });
+      }
+
+      renderCBTHeaderAndDots();
+
+      const stageEl = document.getElementById('stage-container');
+      const emptyWrongEl = document.getElementById('empty-wrong-view');
+      const summaryEl = document.getElementById('summary-view');
+
+      if (state.showSummary) {
+        stageEl.innerHTML = '';
+        emptyWrongEl.classList.add('hidden');
+        summaryEl.classList.remove('hidden');
+        renderSummaryData();
+        document.getElementById('progress-caption').textContent = '실전 CBT 학습 완료 리포트';
+        document.getElementById('footer-pos').textContent = '완료';
+        return;
+      }
+
+      summaryEl.classList.add('hidden');
+
+      if (state.queueIds.length === 0) {
+        stageEl.innerHTML = '';
+        emptyWrongEl.classList.remove('hidden');
+        document.getElementById('progress-caption').textContent = '오답노트 비어 있음';
+        document.getElementById('footer-pos').textContent = '0 / 0';
+        return;
+      }
+
+      emptyWrongEl.classList.add('hidden');
+
+      if (state.currentIndex >= state.queueIds.length) state.currentIndex = state.queueIds.length - 1;
+      if (state.currentIndex < 0) state.currentIndex = 0;
+
+      const currentId = state.queueIds[state.currentIndex];
+      const qObj = QUESTIONS.find((q) => q.id === currentId);
+      const userAns = state.answers[qObj.id];
+      const hasAnswered = userAns !== undefined;
+      const isCorrect = hasAnswered && userAns === qObj.ans;
+      const isWrongHold = hasAnswered && userAns !== qObj.ans;
+      const hasPastWrong = Boolean(state.wrongFlags[qObj.id]);
+
+      const modePrefix = state.randomMode ? '🔀 랜덤 · ' : '';
+      document.getElementById('progress-caption').textContent = isWrongHold
+        ? `Q${qObj.id} 오답 HOLD 상태 · 핵심 단서 확인 후 이동`
+        : `${modePrefix}Q${qObj.id} 진행 중 (${state.currentIndex + 1}/${state.queueIds.length})`;
+      document.getElementById('footer-pos').textContent = `${state.currentIndex + 1} / ${state.queueIds.length}`;
+
+      let cardStateClass = '';
+      if (isWrongHold) cardStateClass = 'sk-card-hold';
+      else if (isCorrect) cardStateClass = 'sk-card-pass';
+
+      const animClass = slideDirection === 'prev' ? 'anim-slide-prev' : 'anim-slide-next';
+
+      const optionsMarkup = qObj.options.map((optText, idx) => {
+        let rowStyle = 'bg-white border-slate-200/90 text-slate-800 hover:border-[#F47725]/60 hover:bg-orange-50/30';
+        let badgeStyle = 'bg-slate-100 text-slate-600 border-slate-200';
+        let rightPill = '';
+
+        if (hasAnswered) {
+          if (idx === qObj.ans) {
+            if (isCorrect) {
+              rowStyle = 'bg-emerald-50/90 border-emerald-500 text-emerald-950 font-extrabold shadow-xs';
+              badgeStyle = 'bg-emerald-500 text-white border-emerald-500 font-black';
+              rightPill = `<span class="ml-auto shrink-0 px-2.5 py-0.5 rounded-full bg-emerald-500 text-white text-[11px] font-extrabold">✓ 정답</span>`;
+            } else {
+              rowStyle = 'bg-[#EA002C]/[0.06] border-[#EA002C] text-slate-900 font-extrabold';
+              badgeStyle = 'bg-[#EA002C] text-white border-[#EA002C] font-black';
+              rightPill = `<span class="ml-auto shrink-0 px-2.5 py-0.5 rounded-full bg-[#EA002C] text-white text-[11px] font-extrabold">정답</span>`;
+            }
+          } else if (idx === userAns) {
+            rowStyle = 'bg-rose-50 border-rose-400 text-rose-900 font-bold';
+            badgeStyle = 'bg-rose-500 text-white border-rose-500 font-black';
+            rightPill = `<span class="ml-auto shrink-0 px-2.5 py-0.5 rounded-full bg-rose-100 text-[#EA002C] border border-rose-300 text-[11px] font-extrabold">✕ 오답</span>`;
+          } else {
+            rowStyle = 'bg-slate-50/60 border-slate-100 text-slate-400';
+            badgeStyle = 'bg-slate-100 text-slate-400 border-slate-100';
+          }
+        }
+
+        return `
+          <button
+            type="button"
+            onclick="handleSelectOption(${qObj.id}, ${idx})"
+            class="opt-item w-full min-h-[52px] px-4 py-3 rounded-2xl border text-left flex items-center gap-3.5 ${rowStyle}"
+          >
+            <span class="w-7 h-7 shrink-0 rounded-xl border flex items-center justify-center font-en text-xs font-extrabold ${badgeStyle}">
+              ${LETTERS[idx]}
+            </span>
+            <span class="font-en text-[15px] sm:text-base leading-snug">${optText}</span>
+            ${rightPill}
+          </button>
+        `;
+      }).join('');
+
+      stageEl.innerHTML = `
+        <article class="sk-card rounded-3xl p-5 sm:p-6 ${cardStateClass} ${animClass}">
+          <!-- Top Meta Row -->
+          <div class="flex items-center justify-between gap-2 mb-3.5">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="px-2.5 py-1 rounded-xl font-en font-black text-xs text-white shrink-0" style="background: linear-gradient(135deg, #EA002C 0%, #F47725 100%);">
+                Q${String(qObj.id).padStart(2, '0')}
+              </span>
+              <span class="text-[11px] font-bold text-slate-400 truncate">${qObj.partLabel}</span>
+            </div>
+
+            <div class="shrink-0">
+              ${
+                isWrongHold
+                  ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#EA002C] text-white text-[11px] font-extrabold shadow-xs">
+                      <span>⏸ 오답 HOLD · 핵심 단서 확인</span>
+                    </span>`
+                  : isCorrect
+                  ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-extrabold">
+                      <span>✓ 정답</span>
+                    </span>`
+                  : hasPastWrong
+                  ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-orange-50 border border-orange-200 text-[#F47725] text-[11px] font-extrabold">
+                      <span>오답 복습</span>
+                    </span>`
+                  : `<span class="font-en text-xs font-bold text-slate-300">${state.currentIndex + 1} / ${state.queueIds.length}</span>`
+              }
+            </div>
+          </div>
+
+          <!-- English Question Sentence -->
+          <div class="py-1 mb-4">
+            <p class="font-en text-[17px] sm:text-[18px] font-bold text-slate-900 leading-[1.68]">
+              ${formatBlankSentence(qObj, userAns)}
+            </p>
+          </div>
+
+          <!-- 4 Options -->
+          <div class="space-y-2.5">
+            ${optionsMarkup}
+          </div>
+
+          <!-- Correct Toast Banner -->
+          ${
+            isCorrect
+              ? `
+              <div class="anim-fade-up mt-4 px-4 py-3 rounded-2xl bg-emerald-50/95 border border-emerald-200 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 text-xs font-extrabold text-emerald-800">
+                  <span class="w-5 h-5 rounded-full bg-emerald-500 text-white flex items-center justify-center text-[11px]">✓</span>
+                  <span>${state.autoAdvance ? '정답입니다! 다음 문항으로 이동합니다...' : '정답입니다! 다음 버튼을 눌러주세요.'}</span>
+                </div>
+                <button type="button" onclick="goNextQuestion()" class="px-3 py-1 rounded-lg bg-emerald-600 text-white text-[11px] font-extrabold shrink-0">
+                  다음 →
+                </button>
+              </div>
+            `
+              : ''
+          }
+
+          <!-- Wrong HOLD Explanation Box -->
+          ${
+            isWrongHold
+              ? `
+              <div class="anim-fade-up mt-5 rounded-2xl bg-slate-50 border-2 border-[#EA002C]/25 p-4">
+                <div class="flex items-center justify-between gap-2 mb-2.5">
+                  <span class="text-xs font-black text-[#EA002C] flex items-center gap-1.5">
+                    <span>🔍 핵심 단서 & 1줄 문법 공식</span>
+                  </span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-[#EA002C] text-white font-en text-[11px] font-extrabold">
+                    정답: ${LETTERS[qObj.ans]}. ${qObj.options[qObj.ans]}
+                  </span>
+                </div>
+
+                <!-- Blue Circled Clues Sentence -->
+                <div class="p-3 rounded-xl bg-white border border-slate-200/90 font-en text-[14.5px] font-semibold text-slate-800 leading-[1.65] mb-2.5">
+                  ${qObj.clueSentence}
+                </div>
+
+                <!-- 1-Line Formula Badge -->
+                <div class="px-3.5 py-2.5 rounded-xl bg-blue-50/85 border border-blue-200/80 text-xs sm:text-[13px] font-extrabold text-slate-800 leading-relaxed">
+                  💡 ${qObj.formula}
+                </div>
+
+                <!-- Required Advance Button -->
+                <button
+                  type="button"
+                  onclick="goNextQuestion()"
+                  class="mt-3.5 w-full py-3.5 rounded-2xl btn-sk-gradient text-sm font-extrabold tracking-tight flex items-center justify-center gap-1.5"
+                >
+                  <span>이해 완료 · 다음 문항으로</span>
+                  <span>→</span>
+                </button>
+              </div>
+            `
+              : ''
+          }
+        </article>
+      `;
+    }
+
+    function renderSummaryData() {
+      let totalCorrect = 0;
+      let p1 = 0, p2 = 0, p3 = 0;
+      QUESTIONS.forEach((q) => {
+        if (state.answers[q.id] === q.ans) {
+          totalCorrect++;
+          if (q.part === 'part1') p1++;
+          if (q.part === 'part2') p2++;
+          if (q.part === 'part3') p3++;
+        }
+      });
+
+      const wrongCount = getFilteredBaseIds('wrong').length;
+      const score = Math.round((totalCorrect / QUESTIONS.length) * 100);
+
+      document.getElementById('sum-score').textContent = score;
+      document.getElementById('sum-detail').textContent = `총 58문항 중 ${totalCorrect}문항 정답 · 오답 기록 ${wrongCount}문항`;
+      document.getElementById('sum-p1').textContent = `${p1} / 15`;
+      document.getElementById('sum-p2').textContent = `${p2} / 19`;
+      document.getElementById('sum-p3').textContent = `${p3} / 24`;
+      document.getElementById('sum-wrong-btn-cnt').textContent = wrongCount;
+
+      const retryBtn = document.getElementById('btn-sum-retry-wrong');
+      if (wrongCount === 0) {
+        retryBtn.disabled = true;
+        retryBtn.classList.add('opacity-40', 'cursor-not-allowed');
+      } else {
+        retryBtn.disabled = false;
+        retryBtn.classList.remove('opacity-40', 'cursor-not-allowed');
+      }
+    }
+
+    // =========================================================================
+    // 5. EVENT HANDLERS & CONTROLS
+    // =========================================================================
+    window.handleSelectOption = function (qId, optIdx) {
+      clearAutoTimer();
+      const qObj = QUESTIONS.find((item) => item.id === qId);
+      if (!qObj) return;
+
+      const isCorrect = optIdx === qObj.ans;
+      state.answers[qId] = optIdx;
+
+      if (isCorrect) {
+        state.streak = (state.streak || 0) + 1;
+        if (state.category === 'wrong') {
+          delete state.wrongFlags[qId];
+        }
+        saveState();
+        renderCBTStage();
+
+        if (state.autoAdvance) {
+          autoAdvanceTimer = setTimeout(() => {
+            goNextQuestion();
+          }, 550);
+        }
+      } else {
+        // Immediate HOLD on wrong answer
+        state.streak = 0;
+        state.wrongFlags[qId] = true;
+        saveState();
+        renderCBTStage();
+      }
+    };
+
+    window.goNextQuestion = function () {
+      clearAutoTimer();
+      slideDirection = 'next';
+
+      if (state.queueIds.length === 0) {
+        renderCBTStage();
+        return;
+      }
+
+      if (state.currentIndex < state.queueIds.length - 1) {
+        state.currentIndex++;
+      } else {
+        if (state.category === 'all') {
+          state.showSummary = true;
+        } else {
+          state.currentIndex = 0;
+        }
+      }
+      saveState();
+      renderCBTStage();
+    };
+
+    window.goPrevQuestion = function () {
+      clearAutoTimer();
+      slideDirection = 'prev';
+      if (state.showSummary) {
+        state.showSummary = false;
+        state.currentIndex = Math.max(0, state.queueIds.length - 1);
+      } else if (state.currentIndex > 0) {
+        state.currentIndex--;
+      }
+      saveState();
+      renderCBTStage();
+    };
+
+    window.selectCategory = function (newCat) {
+      clearAutoTimer();
+      state.category = newCat;
+      state.showSummary = false;
+      slideDirection = 'next';
+      rebuildQueue(true);
+      saveState();
+      renderCBTStage();
+    };
+
+    window.jumpToQueueIndex = function (idx) {
+      clearAutoTimer();
+      state.showSummary = false;
+      slideDirection = idx >= state.currentIndex ? 'next' : 'prev';
+      state.currentIndex = idx;
+      saveState();
+      renderCBTStage();
+    };
+
+    window.jumpToQuestionId = function (qId) {
+      clearAutoTimer();
+      closeModal('modal-grid');
+      state.category = 'all';
+      state.randomMode = false;
+      rebuildQueue(false);
+      state.showSummary = false;
+      const idx = state.queueIds.indexOf(qId);
+      if (idx !== -1) {
+        slideDirection = idx >= state.currentIndex ? 'next' : 'prev';
+        state.currentIndex = idx;
+      }
+      saveState();
+      renderCBTStage();
+    };
+
+    window.backFromSummary = function () {
+      state.showSummary = false;
+      state.currentIndex = Math.max(0, state.queueIds.length - 1);
+      saveState();
+      renderCBTStage();
+    };
+
+    window.closeModal = function (id) {
+      document.getElementById(id).classList.add('hidden');
+    };
+
+    // Home Screen CTAs
+    document.getElementById('btn-enter-sequential').addEventListener('click', () => enterCBTView(false));
+    document.getElementById('btn-enter-random').addEventListener('click', () => enterCBTView(true));
+    document.getElementById('btn-home-install').addEventListener('click', handleInstallAction);
+
+    // CBT Header Controls
+    document.getElementById('btn-go-home').addEventListener('click', showHomeScreen);
+    document.getElementById('btn-cbt-install').addEventListener('click', handleInstallAction);
+    document.getElementById('btn-pwa-native-install').addEventListener('click', handleInstallAction);
+
+    document.getElementById('btn-random-toggle').addEventListener('click', () => {
+      clearAutoTimer();
+      state.randomMode = !state.randomMode;
+      rebuildQueue(true);
+      saveState();
+      renderCBTStage();
+    });
+
+    document.getElementById('btn-reshuffle').addEventListener('click', () => {
+      clearAutoTimer();
+      state.randomMode = true;
+      rebuildQueue(true);
+      saveState();
+      renderCBTStage();
+    });
+
+    document.getElementById('btn-auto-toggle').addEventListener('click', () => {
+      state.autoAdvance = !state.autoAdvance;
+      saveState();
+      renderCBTHeaderAndDots();
+    });
+
+    document.querySelectorAll('.cat-tab').forEach((btn) => {
+      btn.addEventListener('click', () => selectCategory(btn.dataset.cat));
+    });
+
+    // Bottom Navigation
+    document.getElementById('btn-prev').addEventListener('click', goPrevQuestion);
+    document.getElementById('btn-next').addEventListener('click', goNextQuestion);
+    document.getElementById('btn-open-report').addEventListener('click', () => {
+      clearAutoTimer();
+      state.showSummary = true;
+      saveState();
+      renderCBTStage();
+    });
+
+    // Summary Retry Wrong
+    document.getElementById('btn-sum-retry-wrong').addEventListener('click', () => {
+      const wrongIds = getFilteredBaseIds('wrong');
+      if (wrongIds.length === 0) return;
+      wrongIds.forEach((id) => {
+        delete state.answers[id];
+      });
+      state.category = 'wrong';
+      rebuildQueue(true);
+      saveState();
+      renderCBTStage();
+    });
+
+    // Grid Modal ("전체 문항 번호표")
+    document.getElementById('btn-open-grid').addEventListener('click', () => {
+      const grid = document.getElementById('grid-container');
+      const currentQId = state.queueIds[state.currentIndex];
+
+      grid.innerHTML = QUESTIONS.map((q) => {
+        const ans = state.answers[q.id];
+        const isCurr = currentQId === q.id && !state.showSummary;
+        let cls = 'bg-slate-100 border-slate-200 text-slate-600';
+        if (ans !== undefined) {
+          cls =
+            ans === q.ans
+              ? 'bg-emerald-50 border-emerald-400 text-emerald-700 font-extrabold'
+              : 'bg-[#EA002C]/10 border-[#EA002C] text-[#EA002C] font-extrabold';
+        } else if (state.wrongFlags[q.id]) {
+          cls = 'bg-orange-50 border-[#F47725] text-[#F47725] font-bold';
+        }
+        const currRing = isCurr ? 'ring-2 ring-slate-900' : '';
+        return `
+          <button type="button" onclick="jumpToQuestionId(${q.id})" class="h-10 rounded-xl border font-en text-xs ${cls} ${currRing}">
+            ${q.id}
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('modal-grid').classList.remove('hidden');
+    });
+
+    // Copy URL Helper (iFrame-safe document.execCommand fallback)
+    document.getElementById('btn-copy-url').addEventListener('click', () => {
+      const urlToCopy = window.location.href;
+      const tempInput = document.createElement('input');
+      tempInput.value = urlToCopy;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      tempInput.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+      } catch (e) {}
+      document.body.removeChild(tempInput);
+
+      const tag = document.getElementById('copy-status-tag');
+      tag.classList.remove('hidden');
+      setTimeout(() => tag.classList.add('hidden'), 2200);
+    });
+
+    // Reset Confirmation
+    function openResetConfirm() {
+      closeModal('modal-grid');
+      document.getElementById('modal-confirm').classList.remove('hidden');
+    }
+
+    document.getElementById('btn-grid-reset').addEventListener('click', openResetConfirm);
+    document.getElementById('btn-sum-reset').addEventListener('click', openResetConfirm);
+    document.getElementById('btn-confirm-ok').addEventListener('click', () => {
+      clearAutoTimer();
+      state.answers = {};
+      state.wrongFlags = {};
+      state.category = 'all';
+      state.streak = 0;
+      state.showSummary = false;
+      rebuildQueue(true);
+      saveState();
+      closeModal('modal-confirm');
+      if (state.screen === 'home') renderHomeView();
+      else renderCBTStage();
+    });
+
+    // Mobile Horizontal Swipe Navigation
+    let touchStartX = 0;
+    let touchStartY = 0;
+    document.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+      touchStartY = e.changedTouches[0].screenY;
+    }, { passive: true });
+
+    document.addEventListener('touchend', (e) => {
+      if (state.screen !== 'cbt') return;
+      const dx = e.changedTouches[0].screenX - touchStartX;
+      const dy = e.changedTouches[0].screenY - touchStartY;
+      if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        if (dx < 0) goNextQuestion();
+        else goPrevQuestion();
+      }
+    }, { passive: true });
+
+    // Initialize Application
+    loadState();
+    renderHomeView();
+  </script>
+</body>
+</html>
